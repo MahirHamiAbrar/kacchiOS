@@ -73,10 +73,12 @@ static void memtest_process(void) {
     printf("[memtest] freed b, then d=%p (same place as b)\n", d);
 
     printf("[memtest] kmalloc(0) = %p, kmalloc(2 MB) = %p\n", kmalloc(0), kmalloc(2 * 1024 * 1024));
-    kfree(b);                  /* double free: memory manager reports it */
+
+    kfree(d);
+    kfree(d);                  /* double free: memory manager reports it */
 
     print_memory_map();
-    printf("[memtest] exiting without freeing a, c, d\n");
+    printf("[memtest] exiting without freeing a and c\n");
 }
 
 /* ================================ Shell ================================
@@ -169,7 +171,9 @@ static void shell(void) {
             run_program(arg);
         } else if (strcmp(line, "kill") == 0) {
             int pid = str_to_int(arg);
-            if (pid == NULL_PID) {
+            if (pid < 0) {
+                printf("usage: kill <pid>\n");
+            } else if (pid == NULL_PID) {
                 printf("cannot kill the null process (it runs this shell)\n");
             } else if (kill_process(pid) != 0) {
                 printf("kill: no running process with pid '%s'\n", arg);
