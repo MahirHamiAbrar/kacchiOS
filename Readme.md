@@ -56,10 +56,11 @@ kacchiOS>
 | `help` | List commands |
 | `ps` | Show the process table |
 | `mem` | Show the memory map (every block, its type and owner) |
-| `run counter` | Process that prints 5 numbers, sleeping 0.5 s between them |
-| `run hogs` | Two CPU-bound processes (priority 8 and 3): shows preemption and aging |
+| `run counter` | Process that prints 4 numbers, sleeping 4 s between them |
+| `run hogs` | Two CPU-bound processes (priority 8 and 3), each needing 10 s of CPU: shows preemption and aging (watch with `ps`) |
 | `run ipc` | Producer sends 3 messages to a consumer (send / receive) |
 | `run memtest` | kmalloc / kfree, first-fit reuse, double free, leaked memory freed on exit |
+| `run fill` | Creates sleeping processes until the process table is full |
 | `kill <pid>` | Terminate a process |
 | `quantum [n]` | Show or set the time quantum in ticks (1 tick = 10 ms) |
 
@@ -139,7 +140,7 @@ kacchiOS/
 │   ├── Project_Report.pdf
 │   └── Individual_Contribution.pdf
 ├── video/
-│   └── Demo_Video.mp4  # boot and every shell command, about 1.5 minutes
+│   └── Demo_Video.mp4  # boot and every shell command, about 5 minutes
 └── Readme.md
 ```
 

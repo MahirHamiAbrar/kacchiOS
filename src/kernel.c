@@ -18,22 +18,25 @@
 /* counter: prints a few numbers and sleeps in between */
 static void counter_process(void) {
     int pid = getpid();
-    for (int i = 1; i <= 5; i++) {
+    for (int i = 1; i <= 4; i++) {
         printf("[counter %d] count %d\n", pid, i);
-        sleep(50);   /* 50 ticks = 0.5 seconds */
+        sleep(400);   /* 400 ticks = 4 seconds */
     }
 }
 
-/* hog: CPU-bound, never gives up the CPU. Only the timer can stop it. */
+/* hog: CPU-bound, never gives up the CPU. Only the timer can stop it.
+ * It stays quiet while working, so "ps" can be used to watch it. */
 static void hog_process(void) {
     int pid = getpid();
-    for (int round = 1; round <= 5; round++) {
-        uint32_t target = get_process_cpu_ticks(pid) + 20;
-        while (get_process_cpu_ticks(pid) < target) {
-            /* busy: run until we got 20 more ticks of CPU time */
-        }
-        printf("[%s %d] round %d/5 done\n", get_process_name(pid), pid, round);
+    while (get_process_cpu_ticks(pid) < 1000) {
+        /* busy: run until we got 1000 ticks (10 seconds) of CPU time */
     }
+    printf("[%s %d] finished after 1000 ticks of CPU\n", get_process_name(pid), pid);
+}
+
+/* fill: a quiet process used to fill up the process table */
+static void sleeper_process(void) {
+    sleep(2000);   /* 20 seconds */
 }
 
 /* ipc: producer sends numbers, consumer waits for them */
@@ -53,7 +56,7 @@ static void producer_process(void) {
         } else {
             printf("[producer] send %u failed\n", msg);
         }
-        sleep(30);
+        sleep(400);   /* 4 seconds */
     }
     /* The consumer has received 3 messages and exited, so this must fail */
     if (send(consumer_pid, 999) != 0) {
@@ -129,7 +132,7 @@ static void show_help(void) {
     printf("  help            show this help\n");
     printf("  ps              show the process table\n");
     printf("  mem             show the memory map\n");
-    printf("  run <program>   start a demo: counter, hogs, ipc, memtest\n");
+    printf("  run <program>   start a demo: counter, hogs, ipc, memtest, fill\n");
     printf("  kill <pid>      terminate a process\n");
     printf("  quantum [n]     show or set the time quantum (ticks)\n");
 }
@@ -145,8 +148,12 @@ static void run_program(const char* name) {
         create_process("producer", producer_process, 5);
     } else if (strcmp(name, "memtest") == 0) {
         create_process("memtest", memtest_process, 5);
+    } else if (strcmp(name, "fill") == 0) {
+        /* keep creating until create_process() reports the table is full */
+        while (create_process("sleeper", sleeper_process, 1) != -1) {
+        }
     } else {
-        printf("unknown program '%s' (try: counter, hogs, ipc, memtest)\n", name);
+        printf("unknown program '%s' (try: counter, hogs, ipc, memtest, fill)\n", name);
     }
 }
 
