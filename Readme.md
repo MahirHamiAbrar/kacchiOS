@@ -140,7 +140,7 @@ kacchiOS/
 │   ├── Project_Report.pdf
 │   └── Individual_Contribution.pdf
 ├── video/
-│   └── Demo_Video.mp4  # boot and every shell command, about 5 minutes
+│   └── Demo_Video.mp4  # boot and every shell command, about 3.5 minutes
 └── Readme.md
 ```
 
