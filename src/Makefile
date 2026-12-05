@@ -8,7 +8,7 @@ CFLAGS = -m32 -ffreestanding -O2 -Wall -Wextra -nostdinc \
 ASFLAGS = --32
 LDFLAGS = -m elf_i386
 
-OBJS = boot.o kernel.o serial.o string.o
+OBJS = boot.o ctxsw.o kernel.o serial.o string.o memory.o process.o scheduler.o timer.o
 
 all: kernel.elf
 
@@ -22,7 +22,7 @@ kernel.elf: $(OBJS)
 	$(AS) $(ASFLAGS) $< -o $@
 
 run: kernel.elf
-	qemu-system-i386 -kernel kernel.elf -m 64M -serial stdio -display none
+	qemu-system-i386 -kernel kernel.elf -m 64M -serial stdio -display none -no-reboot
 
 run-vga: kernel.elf
 	qemu-system-i386 -kernel kernel.elf -m 64M -serial mon:stdio

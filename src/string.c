@@ -22,3 +22,18 @@ char* strcpy(char* dest, const char* src) {
     while ((*dest++ = *src++));
     return original_dest;
 }
+/* Convert a non-negative decimal string to int. Returns -1 if it is not a number. */
+int str_to_int(const char* str) {
+    if (*str == '\0') {
+        return -1;
+    }
+    int value = 0;
+    while (*str) {
+        if (*str < '0' || *str > '9' || value > 100000000) {
+            return -1;
+        }
+        value = value * 10 + (*str - '0');
+        str++;
+    }
+    return value;
+}
