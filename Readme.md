@@ -134,6 +134,12 @@ kacchiOS/
 │   ├── types.h, io.h   # Basic types, port I/O, interrupt on/off
 │   ├── link.ld         # Linker script
 │   └── Makefile
+├── docs/
+│   ├── Checklist.pdf
+│   ├── Project_Report.pdf
+│   └── Individual_Contribution.pdf
+├── video/
+│   └── Demo_Video.mp4  # boot and every shell command, about 1.5 minutes
 └── Readme.md
 ```
 
